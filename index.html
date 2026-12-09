@@ -1,138 +1,1532 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Varshini | Software Developer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Varshini's personal portfolio — Software Engineering student, learning and building digital experiences.">
+  <meta name="theme-color" content="#541329">
+
+  <title>Varshini | Personal Portfolio</title>
+
+  <!-- Premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   01. COLOURS AND BASIC SETTINGS
+========================================= */
+
+:root {
+  --burgundy: #541329;
+  --wine: #762C46;
+  --rose: #A56D7F;
+  --champagne: #D8C3A5;
+  --ivory: #F7F1E9;
+  --cream: #EDE3D9;
+  --muted: #796D70;
+  --line: #DED1C8;
+  --white: #FFFCF8;
+
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--burgundy);
+  font-family: var(--sans);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--burgundy);
+  color: white;
+}
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font: 500 clamp(42px, 5vw, 66px)/1.2 var(--serif);
+  letter-spacing: -2px;
+}
+
+em {
+  color: var(--rose);
+  font-weight: 500;
+}
+
+
+/* =========================================
+   02. NAVIGATION
+========================================= */
+
+header {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 100;
+}
+
+.logo {
+  font: 600 39px var(--serif);
+  letter-spacing: -3px;
+  color: var(--burgundy);
+}
+
+.logo span {
+  color: var(--champagne);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color .3s ease;
+}
+
+nav a:hover {
+  color: var(--wine);
+}
+
+nav .nav-contact {
+  color: var(--burgundy);
+  border-bottom: 1px solid var(--champagne);
+  padding-bottom: 5px;
+}
+
+.menu-button {
+  display: none;
+}
+
+
+/* =========================================
+   03. HERO SECTION
+========================================= */
+
+.hero {
+  min-height: 690px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 60px;
+  padding: 75px 0 110px;
+  position: relative;
+}
+
+.hero-title {
+  font: 500 clamp(49px, 6.2vw, 82px)/1.13 var(--serif);
+  letter-spacing: -3px;
+  color: var(--burgundy);
+}
+
+.hero-description {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin: 26px 0 32px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--burgundy);
+  color: var(--white);
+  padding: 15px 23px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .35s ease;
+}
+
+.primary-button:hover {
+  background: var(--wine);
+  transform: translateY(-4px);
+}
+
+.secondary-link {
+  color: var(--burgundy);
+  font-size: 11px;
+  border-bottom: 1px solid var(--champagne);
+  padding-bottom: 5px;
+}
+
+/* Hero artwork */
+
+.hero-art {
+  min-height: 430px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.art-label {
+  position: absolute;
+  left: 23px;
+  right: 23px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.art-top {
+  top: 20px;
+}
+
+.art-bottom {
+  bottom: 20px;
+}
+
+.monogram {
+  position: relative;
+  z-index: 2;
+  font: 500 190px/.9 var(--serif);
+  color: var(--burgundy);
+  letter-spacing: -12px;
+  padding-right: 12px;
+}
+
+.monogram span {
+  color: var(--champagne);
+}
+
+.orbit {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(84,19,41,.22);
+  border-radius: 50%;
+}
+
+.orbit-two {
+  width: 235px;
+  height: 235px;
+  border: 1px dashed rgba(165,109,127,.6);
+}
+
+.orbit-three {
+  width: 165px;
+  height: 165px;
+  border-color: rgba(84,19,41,.12);
+}
+
+.art-decoration {
+  position: absolute;
+  color: var(--champagne);
+  font-size: 25px;
+}
+
+.art-decoration.one {
+  top: 23%;
+  right: 15%;
+}
+
+.art-decoration.two {
+  bottom: 23%;
+  left: 14%;
+  font-size: 15px;
+}
+
+.hero-footer {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+
+/* =========================================
+   04. ABOUT SECTION
+========================================= */
+
+.about {
+  padding: 120px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 85px;
+  margin-top: 48px;
+}
+
+.quote-card {
+  background: var(--cream);
+  min-height: 355px;
+  padding: 38px;
+  position: relative;
+}
+
+.quote-card small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.quote-card blockquote {
+  margin: 55px 0 30px;
+  color: var(--burgundy);
+  font: 500 30px/1.5 var(--serif);
+}
+
+.quote-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--champagne);
+}
+
+.about-heading {
+  font: 500 27px/1.45 var(--serif);
+  margin-bottom: 20px;
+}
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  margin-bottom: 17px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.fact strong {
+  display: block;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.fact span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+
+/* =========================================
+   05. EXPERTISE SECTION
+========================================= */
+
+.skills-section {
+  background: var(--cream);
+  padding: 115px 0;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 480px;
+  font-size: 12px;
+  margin-top: 18px;
+  margin-bottom: 42px;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  background: rgba(255,252,248,.7);
+  border: 1px solid rgba(222,209,200,.9);
+  padding: 30px;
+  min-height: 290px;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(84,19,41,.08);
+}
+
+.skill-number {
+  color: var(--rose);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.skill-card h3 {
+  font: 500 25px var(--serif);
+  margin: 35px 0 12px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 11px;
+  min-height: 55px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 19px;
+}
+
+.tags span {
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+
+.skill-status {
+  display: block;
+  color: var(--rose);
+  font-size: 9px;
+  margin-top: 17px;
+}
+
+.skills-note {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 25px;
+}
+
+
+/* =========================================
+   06. PROJECTS SECTION
+========================================= */
+
+.projects {
+  padding: 120px 0;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+  margin-top: 45px;
+  padding-bottom: 65px;
+  border-bottom: 1px solid var(--line);
+}
+
+.project + .project {
+  margin-top: 60px;
+}
+
+.project-art {
+  min-height: 345px;
+  background: #E9DCD5;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-art.second {
+  background: #E3D3D8;
+}
+
+.paper {
+  width: 76%;
+  min-height: 245px;
+  padding: 30px;
+  background: var(--ivory);
+  box-shadow: 0 20px 45px rgba(84,19,41,.12);
+  transform: rotate(-2deg);
+  transition: transform .5s ease;
+}
+
+.project-art.second .paper {
+  transform: rotate(2deg);
+}
+
+.project-art:hover .paper {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.paper-label {
+  color: var(--muted);
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+.paper-title {
+  color: var(--burgundy);
+  font: 500 37px/1.2 var(--serif);
+  margin-top: 45px;
+}
+
+.paper-footer {
+  display: block;
+  margin-top: 22px;
+  color: var(--rose);
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+.project-info .eyebrow {
+  margin-bottom: 14px;
+}
+
+.project-info h3 {
+  font: 500 37px/1.2 var(--serif);
+  margin-bottom: 18px;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.project-link {
+  display: inline-flex;
+  gap: 15px;
+  margin-top: 25px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--champagne);
+  color: var(--burgundy);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.project-label {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   07. SIGNATURE STATEMENT
+========================================= */
+
+.statement {
+  padding: 105px 0;
+  background: var(--burgundy);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.statement .eyebrow {
+  color: var(--champagne);
+}
+
+.statement-text {
+  position: relative;
+  z-index: 2;
+  font: 500 clamp(38px, 5vw, 68px)/1.3 var(--serif);
+  letter-spacing: -1px;
+}
+
+.statement-text em {
+  color: var(--champagne);
+}
+
+.statement-decoration {
+  position: absolute;
+  right: 5%;
+  top: -80px;
+  color: rgba(255,255,255,.06);
+  font: 500 260px var(--serif);
+}
+
+
+/* =========================================
+   08. CONTACT SECTION
+========================================= */
+
+.contact {
+  padding: 120px 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  gap: 90px;
+}
+
+.contact-heading {
+  font: 500 clamp(43px,5vw,66px)/1.2 var(--serif);
+  letter-spacing: -2px;
+}
+
+.contact-description {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 420px;
+  margin-top: 24px;
+  line-height: 2;
+}
+
+.contact-list {
+  padding-top: 20px;
+}
+
+.contact-label {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact-item strong {
+  font: 500 23px var(--serif);
+}
+
+.contact-item span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.contact-item:hover strong {
+  color: var(--rose);
+}
+
+.email-note {
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 15px;
+}
+
+
+/* =========================================
+   09. FOOTER
+========================================= */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.footer-content small,
+.back-top {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+
+/* =========================================
+   10. ANIMATIONS
+========================================= */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js .reveal.delay-one {
+  transition-delay: .15s;
+}
+
+.js .reveal.delay-two {
+  transition-delay: .3s;
+}
+
+@keyframes floatArtwork {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes rotateOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-art {
+  animation: floatArtwork 5s ease-in-out infinite;
+}
+
+.orbit {
+  animation: rotateOrbit 28s linear infinite;
+}
+
+.orbit-two {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   11. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 750px) {
+
+  .container {
+    width: 90%;
+  }
+
+  header {
+    height: 72px;
+  }
+
+  .menu-button {
+    display: block;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--burgundy);
+    cursor: pointer;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 71px;
+    left: 0;
+    right: 0;
+    padding: 23px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 70px 0 100px;
+  }
+
+  .hero-title {
+    font-size: clamp(46px, 12vw, 65px);
+  }
+
+  .hero-art {
+    min-height: 340px;
+  }
+
+  .monogram {
+    font-size: 155px;
+  }
+
+  .about,
+  .projects,
+  .contact {
+    padding: 85px 0;
+  }
+
+  .about-grid,
+  .contact-grid,
+  .project {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .quote-card {
+    min-height: 300px;
+  }
+
+  .quote-card blockquote {
+    margin-top: 40px;
+    font-size: 27px;
+  }
+
+  .facts {
+    gap: 8px;
+  }
+
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    min-height: auto;
+  }
+
+  .skill-card p {
+    min-height: auto;
+  }
+
+  .skills-section {
+    padding: 85px 0;
+  }
+
+  .project-art {
+    min-height: 285px;
+  }
+
+  .project + .project {
+    margin-top: 45px;
+  }
+
+  .statement {
+    padding: 80px 0;
+  }
+
+  .statement-decoration {
+    font-size: 150px;
+    top: 0;
+  }
+
+  .footer-content {
+    flex-wrap: wrap;
+  }
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <a href="#home" class="logo">VARSHINI<span>.</span></a>
+<div class="container">
 
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact" class="contact-link">Contact Me</a>
-        </div>
+  <!-- =====================================
+       NAVIGATION
+  ====================================== -->
+
+  <header>
+
+    <a href="#home" class="logo">V<span>.</span></a>
+
+    <button
+      class="menu-button"
+      id="menuButton"
+      aria-expanded="false"
+      aria-controls="navigation"
+      aria-label="Open navigation">
+      ☰
+    </button>
+
+    <nav id="navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Expertise</a>
+      <a href="#work">Selected Work</a>
+      <a href="#contact" class="nav-contact">Let's Connect ↗</a>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <p class="eyebrow">HELLO, I'M VARSHINI</p>
+  </header>
 
-            <h1>Building my future<br>
-                in <span>Technology.</span>
-            </h1>
 
-            <h2>Software Engineering Student</h2>
+  <!-- =====================================
+       HERO
+  ====================================== -->
 
-            <p class="hero-description">
-                An aspiring software developer passionate about
-                learning new technologies, building applications
-                and solving real-world problems.
-            </p>
+  <section class="hero" id="home">
 
-            <div class="hero-buttons">
-                <a href="#projects" class="primary-btn">
-                    Explore My Work
-                </a>
+    <div class="hero-copy reveal">
 
-                <a href="#contact" class="secondary-btn">
-                    Contact Me
-                </a>
-            </div>
-        </div>
-    </section>
+      <p class="eyebrow">
+        SOFTWARE ENGINEERING STUDENT · INDIA
+      </p>
 
-    <!-- About Section -->
-    <section class="section" id="about">
-        <p class="section-label">GET TO KNOW ME</p>
-        <h2>About Me</h2>
+      <h1 class="hero-title">
+        Curious by nature.<br>
+        <em>Building</em> with intention.
+      </h1>
 
-        <p class="section-description">
-            I am an Integrated M.Tech Software Engineering student
-            interested in software development and technology.
+      <p class="hero-description">
+        I'm Varshini — an Integrated M.Tech Software Engineering
+        student learning to turn thoughtful ideas into useful
+        digital experiences.
+      </p>
 
-            I am currently strengthening my programming fundamentals,
-            learning web development and working on practical projects
-            to develop my technical skills.
-        </p>
-    </section>
+      <div class="hero-actions">
 
-    <!-- Skills Section -->
-    <section class="section" id="skills">
-        <p class="section-label">WHAT I'M LEARNING</p>
-        <h2>Technical Skills</h2>
+        <a href="#work" class="primary-button">
+          Explore my work <span>↗</span>
+        </a>
 
-        <div class="skills-grid">
-            <div class="skill-card">HTML</div>
-            <div class="skill-card">CSS</div>
-            <div class="skill-card">JavaScript</div>
-            <div class="skill-card">Git & GitHub</div>
-        </div>
-    </section>
+        <a href="#about" class="secondary-link">
+          Discover my story ↓
+        </a>
 
-    <!-- Projects Section -->
-    <section class="section" id="projects">
-        <p class="section-label">MY WORK</p>
-        <h2>Featured Projects</h2>
+      </div>
 
-        <div class="projects-grid">
+    </div>
 
-            <div class="project-card">
-                <p class="project-status">IN PROGRESS</p>
-                <h3>Personal Developer Portfolio</h3>
-                <p>
-                    A personal website showcasing my introduction,
-                    technical learning journey and projects.
-                </p>
-                <span>HTML · CSS · JavaScript</span>
-            </div>
 
-            <div class="project-card">
-                <p class="project-status">PLANNED</p>
-                <h3>AI Study Assistant</h3>
-                <p>
-                    A planned student-focused application for
-                    organizing study materials and learning tasks.
-                </p>
-                <span>React · APIs · AI</span>
-            </div>
+    <div class="hero-art reveal delay-one">
 
-        </div>
-    </section>
+      <div class="art-label art-top">
+        <span>PERSONAL PORTFOLIO</span>
+        <span>2026 — PRESENT</span>
+      </div>
 
-    <!-- Contact Section -->
-    <section class="section contact-section" id="contact">
-        <p class="section-label">LET'S CONNECT</p>
-        <h2>Have an opportunity?</h2>
+      <div class="orbit"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit orbit-three"></div>
+
+      <div class="monogram">V<span>.</span></div>
+
+      <span class="art-decoration one">✳</span>
+      <span class="art-decoration two">✳</span>
+
+      <div class="art-label art-bottom">
+        <span>IN PROGRESS</span>
+        <span>ALWAYS LEARNING</span>
+      </div>
+
+    </div>
+
+
+    <div class="hero-footer">
+      <span>PORTFOLIO / 01</span>
+      <span>SCROLL TO DISCOVER ↓</span>
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- =====================================
+     ABOUT
+====================================== -->
+
+<section class="about" id="about">
+
+  <div class="container">
+
+    <p class="eyebrow reveal">
+      01 / THE PERSON BEHIND THE SCREEN
+    </p>
+
+    <h2 class="section-title reveal">
+      A little about <em>me.</em>
+    </h2>
+
+    <div class="about-grid">
+
+      <div class="quote-card reveal">
+
+        <small>A NOTE TO BEGIN</small>
+
+        <blockquote>
+          "The most interesting things begin with a question
+          — and the courage to explore it."
+        </blockquote>
+
+        <div class="quote-rule"></div>
+
+        <small>ALWAYS LEARNING</small>
+
+      </div>
+
+
+      <div class="about-copy reveal delay-one">
+
+        <h3 class="about-heading">
+          I'm at the beginning of my software journey,
+          and I'm making that beginning count.
+        </h3>
 
         <p>
-            I'm interested in learning, collaborating and
-            exploring software development internship opportunities.
+          I'm pursuing an Integrated M.Tech in Software Engineering.
+          I enjoy discovering how digital products are put together —
+          from the structure behind a website to the small details
+          that make an experience feel clear and considered.
         </p>
 
-        <a href="https://github.com/varshini-devx"
-           target="_blank"
-           class="primary-btn">
-            Visit My GitHub
-        </a>
-    </section>
+        <p>
+          Right now, I'm strengthening my foundations, building
+          small projects and learning by doing. I believe good work
+          comes from curiosity, consistency and a willingness to improve.
+        </p>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Varshini. Built with HTML & CSS.</p>
-        <p>Learning. Building. Growing.</p>
-    </footer>
+        <div class="facts">
+
+          <div class="fact">
+            <strong>Based in</strong>
+            <span>India</span>
+          </div>
+
+          <div class="fact">
+            <strong>Currently</strong>
+            <span>Learning & building</span>
+          </div>
+
+          <div class="fact">
+            <strong>Interested in</strong>
+            <span>Technology</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     EXPERTISE
+====================================== -->
+
+<section class="skills-section" id="skills">
+
+  <div class="container">
+
+    <p class="eyebrow reveal">
+      02 / WHAT I'M EXPLORING
+    </p>
+
+    <h2 class="section-title reveal">
+      Foundations in <em>progress.</em>
+    </h2>
+
+    <p class="section-description reveal">
+      A transparent snapshot of the tools and topics
+      I'm currently learning and practising.
+    </p>
+
+    <div class="skill-grid">
+
+      <article class="skill-card reveal">
+
+        <span class="skill-number">01 / WEB</span>
+
+        <h3>Web foundations</h3>
+
+        <p>
+          Learning how to create structured,
+          responsive web pages.
+        </p>
+
+        <div class="tags">
+          <span>HTML</span>
+          <span>CSS</span>
+        </div>
+
+        <span class="skill-status">
+          Learning through projects
+        </span>
+
+      </article>
+
+
+      <article class="skill-card reveal delay-one">
+
+        <span class="skill-number">02 / CODE</span>
+
+        <h3>Programming</h3>
+
+        <p>
+          Building programming fundamentals
+          and problem-solving confidence.
+        </p>
+
+        <div class="tags">
+          <span>JavaScript</span>
+          <span>Programming basics</span>
+        </div>
+
+        <span class="skill-status">
+          Currently learning
+        </span>
+
+      </article>
+
+
+      <article class="skill-card reveal delay-two">
+
+        <span class="skill-number">03 / TOOLS</span>
+
+        <h3>Developer workflow</h3>
+
+        <p>
+          Practising how to track changes
+          and publish my work.
+        </p>
+
+        <div class="tags">
+          <span>Git</span>
+          <span>GitHub</span>
+          <span>VS Code</span>
+        </div>
+
+        <span class="skill-status">
+          Practising
+        </span>
+
+      </article>
+
+    </div>
+
+    <p class="skills-note reveal">
+      My skills section will grow as I gain experience.
+      I prefer showing what I'm genuinely learning
+      over overstating my abilities.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     SELECTED WORK
+====================================== -->
+
+<section class="projects" id="work">
+
+  <div class="container">
+
+    <p class="eyebrow reveal">
+      03 / SELECTED WORK
+    </p>
+
+    <h2 class="section-title reveal">
+      Learning, made <em>visible.</em>
+    </h2>
+
+    <p class="section-description reveal">
+      A small collection of work and ideas from my learning journey.
+    </p>
+
+
+    <!-- PROJECT ONE -->
+
+    <article class="project">
+
+      <div class="project-art reveal">
+
+        <div class="paper">
+
+          <span class="paper-label">
+            A PERSONAL SPACE
+          </span>
+
+          <h3 class="paper-title">
+            Ideas into<br>
+            <em>experiences.</em>
+          </h3>
+
+          <span class="paper-footer">
+            DESIGN · LEARNING · CODE
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-info reveal delay-one">
+
+        <p class="eyebrow">
+          PERSONAL WEBSITE · 2026
+        </p>
+
+        <h3>My developer portfolio</h3>
+
+        <p>
+          A personal website created to introduce myself,
+          document my learning journey and bring my early
+          web-development practice together in one place.
+        </p>
+
+        <div class="tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>GitHub Pages</span>
+        </div>
+
+        <a
+          class="project-link"
+          href="https://varshini-devx.github.io/developer-portfolio/"
+          target="_blank"
+          rel="noopener noreferrer">
+          View live project ↗
+        </a>
+
+      </div>
+
+    </article>
+
+
+    <!-- PROJECT TWO -->
+
+    <article class="project">
+
+      <div class="project-art second reveal">
+
+        <div class="paper">
+
+          <span class="paper-label">
+            A CONCEPT IN DEVELOPMENT
+          </span>
+
+          <h3 class="paper-title">
+            Study with<br>
+            <em>clarity.</em>
+          </h3>
+
+          <span class="paper-footer">
+            AI STUDY ASSISTANT / IDEA
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-info reveal delay-one">
+
+        <p class="eyebrow">
+          PERSONAL CONCEPT · PLANNED
+        </p>
+
+        <h3>AI Study Assistant</h3>
+
+        <p>
+          An idea for a study companion that could help
+          students organise learning material, revise concepts
+          and plan their study sessions. This is currently
+          a concept, not a completed application.
+        </p>
+
+        <div class="tags">
+          <span>AI</span>
+          <span>Learning idea</span>
+          <span>Planning</span>
+        </div>
+
+        <span class="project-label">
+          CONCEPT IN PROGRESS
+        </span>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     SIGNATURE STATEMENT
+====================================== -->
+
+<section class="statement">
+
+  <div class="container reveal">
+
+    <p class="eyebrow">
+      A WORK IN PROGRESS
+    </p>
+
+    <p class="statement-text">
+      Not trying to know it all.<br>
+      <em>Committed to learning more.</em>
+    </p>
+
+    <span class="statement-decoration">V.</span>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     CONTACT
+====================================== -->
+
+<section class="contact" id="contact">
+
+  <div class="container contact-grid">
+
+    <div class="reveal">
+
+      <p class="eyebrow">
+        04 / THE NEXT CONVERSATION
+      </p>
+
+      <h2 class="contact-heading">
+        Have an idea?<br>
+        <em>Let's connect.</em>
+      </h2>
+
+      <p class="contact-description">
+        I'm open to learning opportunities, project conversations
+        and connecting with people who enjoy building thoughtful things.
+      </p>
+
+    </div>
+
+
+    <div class="contact-list reveal delay-one">
+
+      <p class="contact-label">
+        FIND ME ONLINE
+      </p>
+
+      <a
+        class="contact-item"
+        href="https://github.com/varshini-devx"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <strong>GitHub</strong>
+        <span>Explore my repositories ↗</span>
+
+      </a>
+
+
+      <!-- Replace this with your real email address -->
+
+      <a
+        class="contact-item"
+        href="mailto:krishnavarshini.av@gmail.com">
+
+        <strong>Email</strong>
+        <span>Say hello ↗</span>
+
+      </a>
+
+      <p class="email-note">
+        Replace the placeholder email address with your own before publishing.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     FOOTER
+====================================== -->
+
+<footer>
+
+  <div class="container footer-content">
+
+    <a href="#home" class="logo">V<span>.</span></a>
+
+    <small>DESIGNED & BUILT AS A LEARNING JOURNEY</small>
+
+    <small>
+      © <span id="year"></span> VARSHINI
+    </small>
+
+    <a href="#home" class="back-top">
+      BACK TO TOP ↑
+    </a>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+<script>
+
+  // Enable reveal animations
+
+  document.documentElement.classList.add("js");
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+      (entries, observer) => {
+
+        entries.forEach((entry) => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    revealElements.forEach((element) => {
+      observer.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach((element) => {
+      element.classList.add("visible");
+    });
+
+  }
+
+
+  // Mobile navigation
+
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+
+    const isOpen = navigation.classList.toggle("open");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+
+  });
+
+
+  // Close mobile menu after choosing a section
+
+  navigation.querySelectorAll("a").forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+      navigation.classList.remove("open");
+
+      menuButton.setAttribute("aria-expanded", "false");
+
+    });
+
+  });
+
+
+  // Automatic copyright year
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
